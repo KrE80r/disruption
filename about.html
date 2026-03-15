@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology - AI Jobs Australia</title>
+<style>
+:root {
+  --bg: #0a0a0f; --bg2: #12121a; --fg: #e0e0e8; --fg2: #888894;
+  --border: rgba(255,255,255,0.06); --accent: #4a9eff;
+}
+body.light {
+  --bg: #f2f2f7; --bg2: #ffffff; --fg: #1a1a2e; --fg2: #6b6b80;
+  --border: rgba(0,0,0,0.08); --accent: #0070f3;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 40px 24px;
+}
+h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+h2 { font-size: 18px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+h3 { font-size: 14px; font-weight: 600; margin-top: 20px; margin-bottom: 8px; }
+p { margin-bottom: 12px; font-size: 14px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.back { display: inline-block; margin-bottom: 24px; font-size: 13px; }
+code { background: var(--bg2); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; color: var(--fg2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+.score-table td:first-child { font-weight: 600; width: 50px; }
+#themeToggle {
+  position: fixed; top: 16px; right: 16px;
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 6px;
+  width: 32px; height: 32px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; color: var(--fg2);
+}
+</style>
+</head>
+<body>
+<button id="themeToggle" onclick="toggleTheme()">&#x1F319;</button>
+
+<a href="index.html" class="back">&larr; Back to map</a>
+
+<h1>Methodology &amp; Data Sources</h1>
+<p>This project maps how susceptible every occupation in the Australian economy is to AI and automation,
+using open government data scored by a large language model.</p>
+
+<h2>Data Sources</h2>
+
+<h3>Occupation List &amp; Earnings</h3>
+<p><strong>ABS Employee Earnings and Hours (Cat. 6306)</strong> &mdash;
+Data Cube 11: Average weekly total cash earnings by ANZSCO 4-digit unit group (May 2025).
+This is the <strong>primary source</strong> for the occupation list, using the newer
+<strong>ANZSCO 2022</strong> classification (364 occupations). Earnings are annualized as
+weekly &times; 52. This represents all employees (full-time and part-time combined).</p>
+
+<h3>Employment Counts</h3>
+<p><strong>ABS Labour Force Survey, Detailed (Cat. 6291)</strong> &mdash;
+Table EQ08: Employed persons by ANZSCO 4-digit unit group.
+Latest quarterly data (November 2025). This source still uses the older
+<strong>ANZSCO 2013 v1.2</strong> classification. Employment counts are matched to
+ANZSCO 2022 codes using a manual concordance table &mdash; 346 codes match directly,
+18 changed codes are mapped via the ABS correspondence tables (with split codes
+apportioned equally among their children). 2 truly new codes have no employment data.</p>
+
+<h3>Classification</h3>
+<p><strong>ANZSCO 2022</strong> (Australian and New Zealand Standard Classification of Occupations)
+at the 4-digit unit group level. The first digit determines the major group category
+(1=Managers through 8=Labourers). The ABS Labour Force Survey will transition to
+OSCA 2024 in September 2026, at which point employment data will align with the
+newer classification natively.</p>
+
+<h2>AI Exposure Scoring</h2>
+
+<p>Each occupation is scored 0&ndash;10 on AI exposure by <strong>Claude Sonnet</strong> (Anthropic)
+using a structured prompt with calibration anchors.</p>
+
+<table class="score-table">
+<tr><th>Score</th><th>Description</th><th>Examples</th></tr>
+<tr><td>0&ndash;1</td><td>Purely physical outdoor work</td><td>Roofers, landscapers, miners</td></tr>
+<tr><td>2&ndash;3</td><td>Primarily physical, some digital tools</td><td>Electricians, plumbers, chefs</td></tr>
+<tr><td>4&ndash;5</td><td>Mix of physical and cognitive</td><td>Nurses, police, teachers</td></tr>
+<tr><td>6&ndash;7</td><td>Primarily cognitive, significant human judgment</td><td>Lawyers, managers, therapists</td></tr>
+<tr><td>8&ndash;9</td><td>Primarily digital work</td><td>Developers, translators, analysts</td></tr>
+<tr><td>10</td><td>Entirely routine digital work</td><td>Data entry clerks</td></tr>
+</table>
+
+<p><strong>Key principle:</strong> If the work product is fundamentally digital (created and delivered
+entirely via computer), the exposure score is inherently 7+. Physical presence, human judgment
+in novel situations, and licensed professional responsibility reduce exposure.</p>
+
+<h2>Limitations</h2>
+<ul style="font-size:14px; padding-left: 20px;">
+<li>AI scoring is an estimate, not a prediction. Actual impact depends on adoption, regulation, and task decomposition.</li>
+<li>Earnings data has gaps &mdash; some occupations show no earnings where ABS suppresses small samples.</li>
+<li>Employment counts are cross-walked from ANZSCO 2013 v1.2 to ANZSCO 2022. For 18 reclassified occupations
+(mostly agricultural), employment is estimated via concordance mapping. 2 new occupations have no employment data.</li>
+<li>Skill level is approximated from the ANZSCO major group, not from the detailed skill level mapping.</li>
+</ul>
+
+<h2>Credits</h2>
+<p>Inspired by <a href="https://github.com/karpathy/jobs">karpathy/jobs</a> (US version).</p>
+<p>Data from the <a href="https://www.abs.gov.au">Australian Bureau of Statistics</a>.
+Scored by <a href="https://www.anthropic.com">Anthropic Claude Sonnet</a>.</p>
+
+<script>
+let isLight = localStorage.getItem("theme") === "light";
+if (isLight) document.body.classList.add("light");
+function toggleTheme() {
+  isLight = !isLight;
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+  document.body.classList.toggle("light", isLight);
+  document.getElementById("themeToggle").textContent = isLight ? "\u{1F319}" : "\u{2600}\u{FE0F}";
+}
+document.getElementById("themeToggle").textContent = isLight ? "\u{1F319}" : "\u{2600}\u{FE0F}";
+</script>
+</body>
+</html>
